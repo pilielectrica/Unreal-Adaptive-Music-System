@@ -72,6 +72,50 @@ AdaptativeMusicSystem/
 
 Generated `Binaries/` and `Intermediate/` directories are intentionally excluded from source control.
 
+## How to Use
+
+### 1. Prepare the music layers
+
+Import the `SoundWave` files that will make up the adaptive music. For vertical remixing, the layers should be prepared so they can play together as parts of the same musical arrangement.
+
+### 2. Create an Adaptive Music Configuration
+
+Create a Data Asset based on `AdaptativeMusicConfiguration`. This asset contains the musical information used by the system.
+
+Set:
+
+- **BPM** — tempo of the music.
+- **Beats Per Bar** — number of beats in each measure.
+- **Beat Type** — Quartz time-signature quantization value.
+- **Layers** — the music layers used by the configuration.
+
+### 3. Configure each layer
+
+For every entry in the `Layers` array, assign:
+
+- **Wave Asset** — the `SoundWave` for that layer.
+- **Display Name** — a readable identifier for the instrument or stem.
+- **Start Active** — whether the layer should be active when the music begins.
+- **Loop** — whether the layer should loop.
+- **Fade In Time** — transition time when bringing the layer in.
+- **Fade Out Time** — transition time when taking the layer out.
+
+This makes it possible to build configurations such as drums, bass, harmony and lead layers that belong to the same piece of music.
+
+### 4. Use the Audio Manager
+
+The plugin includes `BP_Audio_Manager`, the Blueprint-side manager for the adaptive music system, together with `MS_Music_Layers`, the MetaSound asset used by the layered implementation.
+
+Add/use the Audio Manager in the gameplay context where the adaptive score is controlled and provide it with the music configuration.
+
+### 5. Drive the music from gameplay
+
+Use the Audio Manager from Blueprint gameplay logic to change which layers are active as the game state changes. For example, a musical arrangement can begin with only a base layer and introduce additional stems during combat, higher intensity, boss phases, or other gameplay events.
+
+The layer configuration provides the initial state and fade times, allowing transitions to be designed musically instead of treating every stem as an unrelated sound.
+
+> **Note:** `BP_Audio_Manager` and `MS_Music_Layers` are Unreal binary assets (`.uasset`). Their Blueprint/MetaSound graphs are included in the plugin and can be inspected directly in Unreal Engine.
+
 ## Why I Built It
 
 This project explores the intersection of **gameplay programming and interactive music design**. The goal is to make vertical remixing easier to configure inside Unreal while keeping musical parameters and layer behavior accessible to designers.
